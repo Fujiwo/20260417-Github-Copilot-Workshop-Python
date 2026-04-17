@@ -8,32 +8,72 @@
   </head>
   <body>
     <main class="app-shell">
-      <section class="timer-card">
+      <section class="timer-card" aria-label="ポモドーロタイマー">
         <header class="timer-card__header">
-          <h1>ポモドーロタイマー</h1>
-          <p class="timer-card__subtitle">Flask の土台構築が完了しました</p>
+          <h1 class="timer-card__title">ポモドーロタイマー</h1>
+          <div class="window-controls" aria-hidden="true">
+            <span class="window-controls__btn" data-action="minimize">&#x2212;</span>
+            <span class="window-controls__btn" data-action="maximize">&#x25A1;</span>
+            <span class="window-controls__btn" data-action="close">&#x2715;</span>
+          </div>
         </header>
 
         <section class="timer-panel" aria-label="タイマー表示エリア">
           <p class="timer-panel__mode">作業中</p>
-          <div class="timer-panel__display" aria-live="polite">25:00</div>
+          <div class="timer-panel__ring">
+            <svg
+              class="progress-ring"
+              viewBox="0 0 200 200"
+              role="img"
+              aria-label="残り時間の進捗"
+            >
+              <defs>
+                <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8c82ef" />
+                  <stop offset="100%" stop-color="#5a4fd6" />
+                </linearGradient>
+              </defs>
+              <circle
+                class="progress-ring__track"
+                cx="100"
+                cy="100"
+                r="86"
+                fill="none"
+                stroke-width="14"
+              />
+              <circle
+                class="progress-ring__indicator"
+                cx="100"
+                cy="100"
+                r="86"
+                fill="none"
+                stroke-width="14"
+                stroke-linecap="round"
+                pathLength="100"
+                stroke-dasharray="100"
+                stroke-dashoffset="25"
+                transform="rotate(-90 100 100)"
+              />
+            </svg>
+            <div class="timer-panel__display" aria-live="polite">25:00</div>
+          </div>
         </section>
 
         <section class="controls" aria-label="操作ボタン">
-          <button type="button">開始</button>
+          <button type="button" class="controls__primary">開始</button>
           <button type="button" class="controls__secondary">リセット</button>
         </section>
 
         <section class="summary-card" aria-label="今日の進捗">
-          <h2>今日の進捗</h2>
+          <h2 class="summary-card__title">今日の進捗</h2>
           <div class="summary-card__stats">
-            <div>
-              <strong>0</strong>
-              <span>完了</span>
+            <div class="summary-card__stat">
+              <strong class="summary-card__value">4</strong>
+              <span class="summary-card__label">完了</span>
             </div>
-            <div>
-              <strong>0分</strong>
-              <span>集中時間</span>
+            <div class="summary-card__stat">
+              <strong class="summary-card__value">1時間40分</strong>
+              <span class="summary-card__label">集中時間</span>
             </div>
           </div>
         </section>
