@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="timer-card">
+        <header class="timer-card__header">
+          <h1>ポモドーロタイマー</h1>
+          <p class="timer-card__subtitle">Flask の土台構築が完了しました</p>
+        </header>
+
+        <section class="timer-panel" aria-label="タイマー表示エリア">
+          <p class="timer-panel__mode">作業中</p>
+          <div class="timer-panel__display" aria-live="polite">25:00</div>
+        </section>
+
+        <section class="controls" aria-label="操作ボタン">
+          <button type="button">開始</button>
+          <button type="button" class="controls__secondary">リセット</button>
+        </section>
+
+        <section class="summary-card" aria-label="今日の進捗">
+          <h2>今日の進捗</h2>
+          <div class="summary-card__stats">
+            <div>
+              <strong>0</strong>
+              <span>完了</span>
+            </div>
+            <div>
+              <strong>0分</strong>
+              <span>集中時間</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: linear-gradient(180deg, #7168d8 0%, #6558c9 100%);
+  color: #2d2d3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 960px);
+  padding: 32px 20px;
+}
+
+.timer-card {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 24px;
+  background: #f5f5fb;
+  box-shadow: 0 24px 60px rgba(45, 45, 58, 0.18);
+}
+
+.timer-card__header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.timer-card__subtitle {
+  margin: 10px 0 0;
+  color: #6f7184;
+}
+
+.timer-panel {
+  margin-top: 40px;
+  padding: 32px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.timer-panel__mode {
+  margin: 0;
+  color: #6f7184;
+  font-size: 1.125rem;
+}
+
+.timer-panel__display {
+  margin-top: 20px;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.controls button {
+  flex: 1;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #6f6ff2;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.controls__secondary {
+  background: transparent;
+  color: #6f6ff2;
+  border: 2px solid #6f6ff2;
+}
+
+.summary-card {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #e9e9fb;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.summary-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.summary-card__stats div {
+  display: grid;
+  gap: 8px;
+}
+
+.summary-card__stats strong {
+  font-size: 2rem;
+  color: #6f6ff2;
+}
+
+.summary-card__stats span {
+  color: #6f7184;
+}
+
+@media (max-width: 520px) {
+  .timer-card {
+    padding: 24px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
